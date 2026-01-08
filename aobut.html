@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Gluco Care - Diabetes Monitoring & Awareness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #3a86ff;
+            --light-blue: #a7d2ff;
+            --soft-green: #52b788;
+            --light-green: #d8f3dc;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e6f7e6 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Medical-themed background pattern */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(58, 134, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(82, 183, 136, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(167, 210, 255, 0.04) 0%, transparent 30%);
+            z-index: -1;
+        }
+        
+        /* Back Navigation Button */
+        .back-nav {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            z-index: 100;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--white);
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-size: 22px;
+            transition: var(--transition);
+        }
+        
+        .back-btn:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 25px rgba(58, 134, 255, 0.15);
+        }
+        
+        .back-btn:active {
+            transform: translateX(-2px);
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 40px 0 30px;
+            margin-bottom: 30px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo-icon {
+            font-size: 42px;
+            color: var(--primary-blue);
+            margin-right: 15px;
+            filter: drop-shadow(0 4px 6px rgba(58, 134, 255, 0.2));
+        }
+        
+        .app-name {
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-blue), var(--soft-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+        }
+        
+        /* Content Cards */
+        .content-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 35px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary-blue);
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+        
+        .card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+        
+        .card ul {
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+        
+        .card li {
+            margin-bottom: 10px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        /* Mission Card */
+        .mission-card {
+            border-top-color: var(--soft-green);
+        }
+        
+        .mission-card .card-icon {
+            color: var(--soft-green);
+        }
+        
+        /* Disclaimer */
+        .disclaimer {
+            background-color: #fff9e6;
+            border-left: 5px solid #ffb703;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .disclaimer h3 {
+            color: #e76f00;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+        }
+        
+        .disclaimer h3 i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .disclaimer p {
+            color: #8a6d00;
+            line-height: 1.7;
+        }
+        
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 25px 20px;
+            background: linear-gradient(135deg, var(--white), #f8fdff);
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(58, 134, 255, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            height: 70px;
+            width: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(58, 134, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+        
+        .feature-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .feature-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--text-light);
+        }
+        
+        .tech-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .badge {
+            background-color: rgba(58, 134, 255, 0.1);
+            color: var(--primary-blue);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .back-nav {
+                top: 15px;
+                left: 15px;
+            }
+            
+            .back-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .app-name {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .card {
+                padding: 25px 20px;
+            }
+            
+            .content-section {
+                gap: 20px;
+            }
+            
+            .header {
+                padding: 30px 0 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .app-name {
+                font-size: 2.2rem;
+            }
+            
+            .card h2 {
+                font-size: 1.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-badges {
+                gap: 10px;
+            }
+            
+            .badge {
+                padding: 6px 14px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Navigation -->
+    <div class="back-nav">
+        <a href="dashboard.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+    </div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header fade-in">
+            <div class="logo-container">
+                <i class="fas fa-heartbeat logo-icon"></i>
+                <h1 class="app-name">Gluco Care</h1>
+            </div>
+            <p class="tagline">Your trusted companion for diabetes monitoring and health awareness</p>
+        </header>
+        
+        <!-- Main Content -->
+        <section class="content-section">
+            <!-- Introduction Card -->
+            <div class="card fade-in">
+                <i class="fas fa-stethoscope card-icon"></i>
+                <h2>Our Purpose</h2>
+                <p>Gluco Care is a comprehensive diabetes monitoring and awareness web application designed to empower individuals to take control of their health through better understanding, tracking, and management of blood glucose levels.</p>
+                <p>We combine medical insights with user-friendly technology to provide personalized guidance, educational content, and lifestyle suggestions that support your journey toward better health.</p>
+            </div>
+            
+            <!-- Mission Card -->
+            <div class="card mission-card fade-in delay-1">
+                <i class="fas fa-bullseye card-icon"></i>
+                <h2>Our Mission</h2>
+                <p>To transform diabetes management through technology that is accessible, intuitive, and empowering. We aim to bridge the gap between medical guidance and daily lifestyle decisions, helping users make informed choices about their health.</p>
+                <p>Our core mission is to help users understand, track, and manage their blood glucose levels through awareness and guidance.</p>
+            </div>
+        </section>
+        
+        <!-- Vision Card -->
+        <div class="card fade-in delay-2">
+            <i class="fas fa-eye card-icon"></i>
+            <h2>Our Vision</h2>
+            <p>We envision a world where technology seamlessly integrates with healthcare to provide personalized, accessible, and proactive support for individuals managing diabetes. By leveraging modern web technologies and responsive design principles, we create tools that work consistently across all devices—from mobile phones to laptops.</p>
+            <p>Our user-centric approach focuses on simplicity, clarity, and accessibility for users of all age groups, ensuring everyone can benefit from better health awareness.</p>
+        </div>
+        
+        <!-- Key Features -->
+        <section class="features">
+            <div class="feature-item fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4>Smart Tracking</h4>
+                <p>Monitor blood glucose levels with intuitive charts and trends to identify patterns in your health data.</p>
+            </div>
+            
+            <div class="feature-item fade-in delay-1">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h4>Educational Insights</h4>
+                <p>Learn about diabetes management through curated content and personalized recommendations.</p>
+            </div>
+            
+            <div class="feature-item fade-in delay-2">
+                <div class="feature-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <h4>Lifestyle Guidance</h4>
+                <p>Receive practical suggestions for diet, exercise, and daily habits to support your health goals.</p>
+            </div>
+            
+            <div class="feature-item fade-in delay-3">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h4>Accessible Design</h4>
+                <p>Experience seamless performance across all your devices with our fully responsive interface.</p>
+            </div>
+        </section>
+        
+        <!-- Disclaimer -->
+        <div class="disclaimer fade-in">
+            <h3><i class="fas fa-exclamation-triangle"></i> Important Medical Disclaimer</h3>
+            <p>Gluco Care is designed to provide educational insights, lifestyle suggestions, and health awareness support. It is not intended to replace professional medical diagnosis, treatment, or advice. Always consult with qualified healthcare professionals for medical concerns and before making changes to your treatment plan. The information provided by this application should be used as a supplementary resource, not as a substitute for professional medical care.</p>
+        </div>
+        
+       
+        <!-- Footer -->
+        <footer class="footer fade-in">
+            <p>© <span id="current-year"></span> Gluco Care. All rights reserved.</p>
+            <p>Empowering healthier lives through technology and awareness.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Add fade-in animation to elements on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.style.opacity = "1";
+                        element.style.transform = "translateY(0)";
+                    }
+                });
+            };
+            
+            // Set initial state for fade elements
+            fadeElements.forEach(element => {
+                element.style.opacity = "0";
+                element.style.transform = "translateY(30px)";
+                element.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+            });
+            
+            window.addEventListener('scroll', fadeInOnScroll);
+            // Trigger once on load
+            fadeInOnScroll();
+            
+            // Back button hover effect enhancement
+            const backBtn = document.querySelector('.back-btn');
+            backBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(-5px)';
+            });
+            
+            backBtn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>

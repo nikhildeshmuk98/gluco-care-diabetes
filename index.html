@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlucoCare | Diabetes Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2a9d8f;
+            --primary-light: #4cc9b8;
+            --primary-dark: #1d7873;
+            --secondary: #264653;
+            --accent: #e76f51;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #2a9d8f;
+            --warning: #e9c46a;
+            --danger: #e76f51;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Background with diabetes/health theme */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(248, 249, 250, 0.95) 0%, rgba(240, 252, 250, 0.98) 100%);
+            z-index: 1;
+        }
+
+        .floating-item {
+            position: absolute;
+            opacity: 0.8;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.05));
+            animation: float 25s infinite linear;
+        }
+
+        .floating-item:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            width: 100px;
+            animation-duration: 30s;
+            animation-delay: 0s;
+        }
+
+        .floating-item:nth-child(2) {
+            top: 15%;
+            right: 8%;
+            width: 90px;
+            animation-duration: 25s;
+            animation-delay: 2s;
+        }
+
+        .floating-item:nth-child(3) {
+            bottom: 20%;
+            left: 7%;
+            width: 110px;
+            animation-duration: 35s;
+            animation-delay: 4s;
+        }
+
+        .floating-item:nth-child(4) {
+            bottom: 15%;
+            right: 10%;
+            width: 120px;
+            animation-duration: 28s;
+            animation-delay: 1s;
+        }
+
+        .floating-item:nth-child(5) {
+            top: 50%;
+            left: 15%;
+            width: 80px;
+            animation-duration: 22s;
+            animation-delay: 3s;
+        }
+
+        .floating-item:nth-child(6) {
+            top: 60%;
+            right: 15%;
+            width: 95px;
+            animation-duration: 32s;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-25px) rotate(3deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(25px) rotate(-3deg);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        header {
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 34px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: calc(100vh - 100px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 0;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.2rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 .highlight:after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: rgba(42, 157, 143, 0.2);
+            z-index: -1;
+            border-radius: 5px;
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+        }
+
+        .description {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--secondary);
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            outline: none;
+            gap: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(42, 157, 143, 0.25);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(42, 157, 143, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #d45c3d;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(231, 111, 81, 0.25);
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 5px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+            animation: fadeIn 1s ease-out 0.7s both;
+        }
+
+        .feature-card {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(42, 157, 143, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .stats {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .tagline {
+                font-size: 1.3rem;
+            }
+            
+            .description {
+                font-size: 1.1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .stats, .features {
+                flex-direction: column;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .hero {
+                padding: 30px 0;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        /* Emergency Section */
+        .emergency-info {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent);
+            animation: fadeIn 1s ease-out 0.9s both;
+        }
+
+        .emergency-info h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .emergency-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .emergency-contact {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loadingScreen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading GlucoCare Diabetes Management System...</div>
+    </div>
+
+    <!-- Background with diabetes/health themed floating items -->
+    <div class="background-container">
+        <div class="background-overlay"></div>
+        <img src="https://cdn-icons-png.flaticon.com/512/3067/3067256.png" alt="Blood Glucose Monitor" class="floating-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/3022/3022582.png" alt="Insulin" class="floating-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/2936/2936886.png" alt="Heart" class="floating-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/2332/2332496.png" alt="Health Chart" class="floating-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046766.png" alt="Apple" class="floating-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/2829/2829751.png" alt="Exercise" class="floating-item">
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-heartbeat logo-icon"></i>
+                <div class="logo-text">Gluco<span>Care</span></div>
+            </div>
+            <div class="tagline">Diabetes Management & Monitoring System</div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Take Control of Your <span class="highlight">Diabetes Health</span></h1>
+                <p class="tagline">Comprehensive diabetes management made simple and effective</p>
+                <p class="description">
+                    GlucoCare empowers individuals with diabetes to monitor their health, track glucose levels, manage medications, and connect with healthcare providers—all in one secure platform designed for better health outcomes.
+                </p>
+                
+                <div class="cta-buttons">
+                    <a href="login.html" class="btn btn-primary" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Patient Login
+                    </a>
+                   
+                   
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats">
+                <div class="stat-card">
+                    <i class="fas fa-chart-line stat-icon"></i>
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Glucose Monitoring</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-user-md stat-icon"></i>
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Healthcare Partners</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-mobile-alt stat-icon"></i>
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Patient Satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-history stat-icon"></i>
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Health Insights Daily</div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-bell feature-icon"></i>
+                    <h3>Smart Alerts</h3>
+                    <p>Get notified about abnormal glucose levels, medication times, and upcoming doctor appointments.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-medical-alt feature-icon"></i>
+                    <h3>Health Reports</h3>
+                    <p>Generate comprehensive health reports to share with your doctor during consultations.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-notes-medical feature-icon"></i>
+                    <h3>Medication Tracker</h3>
+                    <p>Never miss a dose with our intelligent medication tracking and reminder system.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-cloud-upload-alt feature-icon"></i>
+                    <h3>Sync Devices</h3>
+                    <p>Connect your glucose meters, fitness trackers, and smart devices for seamless data integration.</p>
+                </div>
+            </div>
+
+            <!-- Emergency Info Section -->
+            <div class="emergency-info">
+                <h3><i class="fas fa-exclamation-triangle"></i> Emergency Diabetes Information</h3>
+                <p>If you're experiencing symptoms of hypoglycemia (low blood sugar) such as dizziness, confusion, sweating, or shaking, take immediate action with fast-acting carbohydrates.</p>
+                <div class="emergency-contact">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Emergency Contact: 911 or your local emergency number</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 GlucoCare Diabetes Management System. All rights reserved.</p>
+           <div class="footer-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About GlucoCare</a>
+</div>
+
+            <p style="margin-top: 15px;">This system is for informational purposes and should not replace professional medical advice.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simulate login status check and redirect
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const loginBtn = document.getElementById('loginBtn');
+            const dashboardBtn = document.getElementById('dashboardBtn');
+            
+            
+            // Simulate API call to check login status
+            setTimeout(() => {
+                // Hide loading screen
+                loadingScreen.classList.add('hidden');
+                
+                // Check if user is logged in (in real app, this would be an API call)
+                // For demo purposes, we'll simulate checking localStorage
+                const isLoggedIn = localStorage.getItem('glucoCaretLoggedIn') === 'true';
+                const userType = localStorage.getItem('glucoCaretUserType') || 'patient';
+                
+                // Update button behaviors based on login status
+                if (isLoggedIn) {
+                    // If logged in, dashboard button goes to dashboard
+                    dashboardBtn.href = "dashboard.html";
+                    // Login button becomes logout
+                    loginBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                    loginBtn.onclick = function(e) {
+                        e.preventDefault();
+                        localStorage.removeItem('glucoCaretLoggedIn');
+                        localStorage.removeItem('glucoCaretUserType');
+                        window.location.href = "login.html";
+                    };
+                } else {
+                    // If not logged in, dashboard button redirects to login
+                    dashboardBtn.onclick = function(e) {
+                        e.preventDefault();
+                        alert("Please login first to access your health dashboard.");
+                        window.location.href = "login.html";
+                    };
+                }
+                
+                // Demo registration button
+                registerBtn.onclick = function(e) {
+                    e.preventDefault();
+                    // In a real app, this would go to registration page
+                    // For demo, we'll simulate registration
+                    const registerDemo = confirm("For demo purposes: Create a patient account? (This will simulate registration)");
+                    if (registerDemo) {
+                        localStorage.setItem('glucoCaretLoggedIn', 'true');
+                        localStorage.setItem('glucoCaretUserType', 'patient');
+                        alert("Account created! You are now logged in as a patient.");
+                        window.location.reload();
+                    }
+                };
+            }, 1500); // Simulate network delay
+            
+            // Add animation to hero elements
+            const heroElements = document.querySelectorAll('.hero-content > *');
+            heroElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Add floating animation to feature cards on hover
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Add animation to stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // For demo purposes: simulate login on login button click
+            // In a real app, this would happen on the login page
+            loginBtn.addEventListener('click', function(e) {
+                if (!isLoggedIn && this.href.includes('login.html')) {
+                    // This is just for demo - in real app login happens on login page
+                    // We'll simulate setting login status here for demo
+                    const demoLogin = confirm("For demo purposes: Login as patient? (Click OK to simulate login)");
+                    if (demoLogin) {
+                        localStorage.setItem('glucoCaretLoggedIn', 'true');
+                        localStorage.setItem('glucoCaretUserType', 'patient');
+                        window.location.href = "dashboard.html";
+                    }
+                }
+            });
+            
+            // Add emergency info animation
+            const emergencyInfo = document.querySelector('.emergency-info');
+            emergencyInfo.addEventListener('click', function() {
+                this.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
